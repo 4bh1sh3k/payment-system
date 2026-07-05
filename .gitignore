@@ -1,0 +1,24 @@
+# Python virtual environment
+venv/
+.venv/
+ENV/
+
+# Python cache and pytest cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases
+*.db
+*.sqlite
+
+# NodeJS dependencies
+node_modules/
+dist/
+.env
+
+# Logs and system files
+logs/
+*.log
+.DS_Store
+Thumbs.db
