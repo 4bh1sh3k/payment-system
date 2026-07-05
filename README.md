@@ -1,6 +1,6 @@
-# LedgerFlow Payments
+# Enterprise Payments System
 
-LedgerFlow is a basic payment system built to study how financial transactions work. I created this project to learn about backend system design, database transactions, ACID compliance, double-entry bookkeeping, and Redis caching.
+This is a basic payment system built to study how financial transactions work. I created this project to learn about backend system design, database transactions, ACID compliance, double-entry bookkeeping, and Redis caching.
 
 The project consists of a React frontend dashboard and a FastAPI backend API.
 
