@@ -31,6 +31,8 @@ def log_audit_event_task(action: str, user_id: str = None, details: dict = None,
     finally:
         db.close()
 
+from app.services.s3 import s3_backup_service
+
 def send_notification_task(email: str, subject: str, body: str):
     """Background task to simulate email notifications by logging them to a local file."""
     timestamp = datetime.now(timezone.utc).isoformat()
@@ -47,6 +49,8 @@ def send_notification_task(email: str, subject: str, body: str):
         with open(NOTIF_LOG_PATH, "a", encoding="utf-8") as f:
             f.write(log_entry)
         logger.info(f"Notification mock dispatched to {email}: {subject}")
+        # Back up the notification log file to AWS S3 bucket
+        s3_backup_service.upload_log_file(NOTIF_LOG_PATH, "audit-backups/notifications.log")
     except Exception as e:
         logger.error(f"Failed to write notification mock: {str(e)}")
 
